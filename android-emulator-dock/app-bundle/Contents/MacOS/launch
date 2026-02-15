@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Android Emulator Launcher
+# Launches the Android emulator with the specified AVD
+
+ANDROID_SDK="$HOME/Library/Android/sdk"
+EMULATOR="$ANDROID_SDK/emulator/emulator"
+AVD_NAME="Medium_Phone_API_36.1"
+
+# Set environment so the emulator can find ADB and other SDK tools
+export ANDROID_HOME="$ANDROID_SDK"
+export ANDROID_SDK_ROOT="$ANDROID_SDK"
+export PATH="$ANDROID_SDK/platform-tools:$ANDROID_SDK/emulator:$ANDROID_SDK/tools:$PATH"
+
+# Ensure emulator binary exists
+if [ ! -f "$EMULATOR" ]; then
+    osascript -e "display dialog \"Android Emulator not found at:\n$EMULATOR\n\nPlease ensure Android Studio and the emulator are installed.\" with title \"Android Emulator\" buttons {\"OK\"} default button \"OK\" with icon stop"
+    exit 1
+fi
+
+# Check if this AVD is already running
+if pgrep -f "emulator.*$AVD_NAME" > /dev/null 2>&1; then
+    osascript -e "display dialog \"Emulator '$AVD_NAME' is already running.\" with title \"Android Emulator\" buttons {\"OK\"} default button \"OK\" with icon note"
+    exit 0
+fi
+
+# Launch the emulator
+exec "$EMULATOR" -avd "$AVD_NAME" -no-snapshot-load 2>/dev/null &
+
+exit 0
