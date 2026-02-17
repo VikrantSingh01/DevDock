@@ -1,6 +1,6 @@
 # DevDock
 
-**Developer shortcuts, tools, and workflow hacks for iOS & Android engineers on macOS.**
+**Developer shortcuts, tools, and workflow hacks for engineers on macOS.**
 
 A curated collection of lightweight, zero-dependency productivity tools built for mobile developers. Each tool solves a real, everyday pain point — no bloat, no frameworks, just scripts that work.
 
